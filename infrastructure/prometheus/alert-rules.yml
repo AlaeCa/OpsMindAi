@@ -1,0 +1,61 @@
+groups:
+  - name: opsmind_lab_alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job=~"api-gateway|delivery-service|chauffeur-service"} == 0
+        for: 20s
+        labels:
+          severity: critical
+          environment: development
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "Prometheus target {{ $labels.job }} has been unreachable for 20s."
+
+      - alert: HighHttp5xxRate
+        expr: |
+          (
+            sum by (service) (rate(http_server_requests_seconds_count{status=~"5.."}[2m]))
+            /
+            clamp_min(sum by (service) (rate(http_server_requests_seconds_count[2m])), 0.001)
+          ) > 0.15
+        for: 30s
+        labels:
+          severity: high
+          environment: development
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.service }}"
+          description: "5xx error ratio exceeded 15% on {{ $labels.service }}."
+
+      - alert: HighRequestLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le, service) (rate(http_server_requests_seconds_bucket[2m]))
+          ) > 1.5
+        for: 30s
+        labels:
+          severity: medium
+          environment: development
+        annotations:
+          summary: "High p95 latency on {{ $labels.service }}"
+          description: "p95 latency exceeded 1.5s on {{ $labels.service }}."
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes > 400000000
+        for: 30s
+        labels:
+          severity: high
+          environment: development
+        annotations:
+          summary: "High memory usage on {{ $labels.job }}"
+          description: "Resident memory exceeded 400MB on {{ $labels.job }}."
+
+      - alert: HighCpuUsage
+        expr: rate(process_cpu_seconds_total[1m]) > 0.85
+        for: 30s
+        labels:
+          severity: high
+          environment: development
+        annotations:
+          summary: "High CPU usage on {{ $labels.job }}"
+          description: "CPU usage exceeded 85% of a core on {{ $labels.job }}."

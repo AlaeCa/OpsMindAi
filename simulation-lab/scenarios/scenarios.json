@@ -1,0 +1,110 @@
+[
+  {
+    "id": "SC01",
+    "name": "PostgreSQL Unavailable",
+    "target_service": "chauffeur-service",
+    "fault_payload": {"db_down": true},
+    "expected_root_cause": "PostgreSQL database unavailable causing connection refused in chauffeur-service",
+    "expected_evidence": ["PSQLException: Connection to postgres-lab:5432 refused", "HTTP 503 on chauffeur-service", "HTTP 502 cascade on delivery-service and api-gateway"],
+    "permitted_remediation": ["start_service(postgres-lab)", "restart_service(chauffeur-service)"]
+  },
+  {
+    "id": "SC02",
+    "name": "Kafka Broker Unavailable",
+    "target_service": "delivery-service",
+    "fault_payload": {"kafka_down": true},
+    "expected_root_cause": "Kafka broker connectivity failure in delivery-service",
+    "expected_evidence": ["KafkaException: Broker not available"],
+    "permitted_remediation": ["restart_service(delivery-service)"]
+  },
+  {
+    "id": "SC03",
+    "name": "Redis Unavailable",
+    "target_service": "delivery-service",
+    "fault_payload": {"redis_down": true},
+    "expected_root_cause": "Redis cache unavailable causing DEGRADED health in delivery-service",
+    "expected_evidence": ["RedisConnectionException: Unable to connect to redis-lab:6379"],
+    "permitted_remediation": ["start_service(redis-lab)"]
+  },
+  {
+    "id": "SC04",
+    "name": "Memory Exhaustion",
+    "target_service": "chauffeur-service",
+    "fault_payload": {"memory_leak": true},
+    "expected_root_cause": "Memory exhaustion in chauffeur-service",
+    "expected_evidence": ["High resident memory usage"],
+    "permitted_remediation": ["restart_service(chauffeur-service)"]
+  },
+  {
+    "id": "SC05",
+    "name": "High CPU / Latency Spike",
+    "target_service": "chauffeur-service",
+    "fault_payload": {"latency_ms": 2000},
+    "expected_root_cause": "High latency / CPU saturation in chauffeur-service",
+    "expected_evidence": ["p95 latency > 1.5s"],
+    "permitted_remediation": ["restart_service(chauffeur-service)"]
+  },
+  {
+    "id": "SC06",
+    "name": "Config Server Unavailable",
+    "target_service": "api-gateway",
+    "fault_payload": {"config_error": true},
+    "expected_root_cause": "Configuration server unavailable on api-gateway startup/health",
+    "expected_evidence": ["ConfigServerUnavailable: Failed to load gateway routes"],
+    "permitted_remediation": ["restart_service(api-gateway)"]
+  },
+  {
+    "id": "SC07",
+    "name": "Microservice Crash",
+    "target_service": "chauffeur-service",
+    "fault_payload": {"crashed": true},
+    "expected_root_cause": "chauffeur-service process crashed / unhealthy",
+    "expected_evidence": ["Service crashed 503 on /health"],
+    "permitted_remediation": ["restart_service(chauffeur-service)"]
+  },
+  {
+    "id": "SC08",
+    "name": "API Gateway Routing Error",
+    "target_service": "api-gateway",
+    "fault_payload": {"routing_error": true},
+    "expected_root_cause": "API Gateway routing misconfiguration",
+    "expected_evidence": ["GatewayRoutingException: No route found for /api/deliveries"],
+    "permitted_remediation": ["restart_service(api-gateway)", "request_manual_fix(api-gateway)"]
+  },
+  {
+    "id": "SC09",
+    "name": "Connection Pool Exhaustion",
+    "target_service": "chauffeur-service",
+    "fault_payload": {"pool_exhausted": true},
+    "expected_root_cause": "Database connection pool exhausted in chauffeur-service",
+    "expected_evidence": ["HikariPool-1 - Connection is not available"],
+    "permitted_remediation": ["restart_service(chauffeur-service)"]
+  },
+  {
+    "id": "SC10",
+    "name": "Network Connectivity Failure",
+    "target_service": "delivery-service",
+    "fault_payload": {"network_partition": true},
+    "expected_root_cause": "Network timeout between delivery-service and chauffeur-service",
+    "expected_evidence": ["Network timeout calling chauffeur-service", "HTTP 504"],
+    "permitted_remediation": ["request_manual_fix(delivery-service)"]
+  },
+  {
+    "id": "SC11",
+    "name": "Failed Deployment",
+    "target_service": "api-gateway",
+    "fault_payload": {"routing_error": true, "config_error": true},
+    "expected_root_cause": "Failed deployment introducing bad gateway config and routes",
+    "expected_evidence": ["ConfigServerUnavailable", "GatewayRoutingException"],
+    "permitted_remediation": ["request_manual_fix(api-gateway)"]
+  },
+  {
+    "id": "SC12",
+    "name": "Multiple Simultaneous Failures",
+    "target_service": "chauffeur-service",
+    "fault_payload": {"db_down": true, "pool_exhausted": true},
+    "expected_root_cause": "PostgreSQL unavailability compounded by connection pool exhaustion",
+    "expected_evidence": ["PSQLException", "HikariPool-1"],
+    "permitted_remediation": ["start_service(postgres-lab)", "restart_service(chauffeur-service)"]
+  }
+]

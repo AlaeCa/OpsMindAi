@@ -1,0 +1,822 @@
+[
+  {
+    "scenario_id": "EVAL-001",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-002",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-003",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-004",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-005",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-006",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-007",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-008",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-009",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-010",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-011",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-012",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-013",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-014",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-015",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-016",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-017",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-018",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-019",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-020",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-021",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-022",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-023",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-024",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-025",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-026",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-027",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-028",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-029",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-030",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-031",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-032",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-033",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-034",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-035",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-036",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-037",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-038",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-039",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-040",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-041",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-042",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-043",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-044",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-045",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-046",
+    "incident_type": "database_unavailable",
+    "affected_services": [
+      "chauffeur-service",
+      "postgres-lab"
+    ],
+    "alert_summary": "PostgreSQL connection refused on port 5432",
+    "expected_root_cause_keyword": "postgresql",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR PSQLException: Connection to postgres-lab:5432 refused",
+      "down": true,
+      "err_rate": 0.87,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-047",
+    "incident_type": "redis_unavailable",
+    "affected_services": [
+      "delivery-service",
+      "redis-lab"
+    ],
+    "alert_summary": "Redis cache unavailable on port 6379",
+    "expected_root_cause_keyword": "redis",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR RedisConnectionException: Unable to connect to redis-lab:6379",
+      "down": false,
+      "err_rate": 0.25,
+      "container_status": "exited"
+    }
+  },
+  {
+    "scenario_id": "EVAL-048",
+    "incident_type": "pool_exhaustion",
+    "affected_services": [
+      "chauffeur-service"
+    ],
+    "alert_summary": "HikariPool connection pool exhausted",
+    "expected_root_cause_keyword": "pool",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR HikariPool-1 - Connection is not available",
+      "down": false,
+      "err_rate": 0.45,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-049",
+    "incident_type": "gateway_routing",
+    "affected_services": [
+      "api-gateway"
+    ],
+    "alert_summary": "API Gateway routing error 502",
+    "expected_root_cause_keyword": "routing",
+    "difficulty": "intermediate",
+    "simulated_telemetry": {
+      "log_line": "ERROR GatewayRoutingException: No route found for /api/deliveries",
+      "down": false,
+      "err_rate": 0.65,
+      "container_status": "running"
+    }
+  },
+  {
+    "scenario_id": "EVAL-050",
+    "incident_type": "insufficient_evidence",
+    "affected_services": [
+      "unknown-svc"
+    ],
+    "alert_summary": "Transient health flap with no telemetry",
+    "expected_root_cause_keyword": "abstention",
+    "difficulty": "hard",
+    "simulated_telemetry": {
+      "log_line": "",
+      "down": false,
+      "err_rate": 0.0,
+      "container_status": "running"
+    }
+  }
+]

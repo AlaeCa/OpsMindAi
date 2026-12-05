@@ -1,0 +1,12 @@
+{
+  "incident_id": "INC-2026-001",
+  "title": "PostgreSQL database unavailability causing chauffeur-service outage",
+  "service": "chauffeur-service",
+  "environment": "development",
+  "symptoms": ["HTTP 503 errors", "PSQLException connection refused", "HTTP 502 in delivery-service"],
+  "root_cause": "PostgreSQL container stopped",
+  "evidence_ids": ["EV-LOG-chauffeur-service", "EV-INFRA-postgres-lab"],
+  "resolution": "Start postgres-lab service and verify chauffeur-service /health",
+  "verified": true,
+  "tags": ["postgresql", "chauffeur-service", "docker"]
+}

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local DB / Checkpoints / Artifacts
+*.db
+*.sqlite
+*.sqlite3
+data/
+logs/
+.DS_Store
+#Agent
+
+AGENTS.md
+CHANELOG.md
+PROGRESS.md
+TASKS.md
+OpsMind_AI_CDC.md

@@ -1,0 +1,338 @@
+networks:
+  opsmind-internal:
+    driver: bridge
+  opsmind-observability:
+    driver: bridge
+  opsmind-lab:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  prometheus_data:
+  loki_data:
+  tempo_data:
+  grafana_data:
+  lab_postgres_data:
+
+services:
+  # ===========================================================================
+  # CORE PROFILE — Platform Persistence, API, Worker, Executor, UI, Nginx
+  # ===========================================================================
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["core"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-opsmind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-opsmind_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-opsmind}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - opsmind-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-opsmind} -d ${POSTGRES_DB:-opsmind}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["core"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - opsmind-internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    profiles: ["core"]
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - opsmind-internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    profiles: ["core"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-opsmind}:${POSTGRES_PASSWORD:-opsmind_dev_password}@postgres:5432/${POSTGRES_DB:-opsmind}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      QDRANT_URL: http://qdrant:6333
+      PROMETHEUS_URL: http://prometheus:9090
+      LOKI_URL: http://loki:3100
+      TEMPO_URL: http://tempo:3200
+      INFRASTRUCTURE_ADAPTER_URL: http://executor:8001
+      REMEDIATION_EXECUTOR_URL: http://executor:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    networks:
+      - opsmind-internal
+      - opsmind-observability
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    profiles: ["core"]
+    command: ["uv", "run", "celery", "-A", "app.workers.celery_app:celery_app", "worker", "--loglevel=info", "--concurrency=4"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-opsmind}:${POSTGRES_PASSWORD:-opsmind_dev_password}@postgres:5432/${POSTGRES_DB:-opsmind}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      QDRANT_URL: http://qdrant:6333
+      PROMETHEUS_URL: http://prometheus:9090
+      LOKI_URL: http://loki:3100
+      TEMPO_URL: http://tempo:3200
+      INFRASTRUCTURE_ADAPTER_URL: http://executor:8001
+      REMEDIATION_EXECUTOR_URL: http://executor:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - opsmind-internal
+      - opsmind-observability
+
+  executor:
+    build:
+      context: ./remediation-executor
+      dockerfile: Dockerfile
+    profiles: ["core"]
+    environment:
+      EXECUTOR_SERVICE_TOKEN: ${EXECUTOR_SERVICE_TOKEN:-dev-executor-token-change-me}
+      REMEDIATION_ENABLED: ${REMEDIATION_ENABLED:-false}
+      ALLOWED_SERVICES: ${ALLOWED_REMEDIATION_SERVICES:-api-gateway,delivery-service,chauffeur-service,postgres-lab,redis-lab}
+      ALLOWED_ENVIRONMENTS: ${ALLOWED_REMEDIATION_ENVIRONMENTS:-development,lab}
+    networks:
+      - opsmind-internal
+      - opsmind-lab
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    profiles: ["core"]
+    networks:
+      - opsmind-internal
+
+  nginx:
+    image: nginx:1.27-alpine
+    profiles: ["core"]
+    ports:
+      - "80:80"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - opsmind-internal
+
+  # ===========================================================================
+  # OBSERVABILITY PROFILE — Prometheus, Alertmanager, Loki, Alloy, Grafana
+  # ===========================================================================
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    profiles: ["observability"]
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/prometheus/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - opsmind-observability
+      - opsmind-lab
+      - opsmind-internal
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    profiles: ["observability"]
+    volumes:
+      - ./infrastructure/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "9093:9093"
+    networks:
+      - opsmind-observability
+      - opsmind-internal
+
+  loki:
+    image: grafana/loki:3.4.2
+    profiles: ["observability"]
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ./infrastructure/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    ports:
+      - "3100:3100"
+    networks:
+      - opsmind-observability
+
+  alloy:
+    image: grafana/alloy:v1.7.1
+    profiles: ["observability"]
+    command: ["run", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./infrastructure/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - opsmind-observability
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - opsmind-observability
+
+  # ===========================================================================
+  # TRACING PROFILE — OpenTelemetry Tempo
+  # ===========================================================================
+  tempo:
+    image: grafana/tempo:2.7.1
+    profiles: ["tracing"]
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./infrastructure/tempo/tempo.yml:/etc/tempo.yaml:ro
+      - tempo_data:/var/tempo
+    ports:
+      - "3200:3200"
+      - "4317:4317"
+      - "4318:4318"
+    networks:
+      - opsmind-observability
+      - opsmind-lab
+
+  # ===========================================================================
+  # SIMULATION PROFILE — Instrumented Lab Microservices
+  # ===========================================================================
+  postgres-lab:
+    image: postgres:16-alpine
+    profiles: ["simulation"]
+    environment:
+      POSTGRES_USER: labuser
+      POSTGRES_PASSWORD: labpassword
+      POSTGRES_DB: cooplogistics_lab
+    volumes:
+      - lab_postgres_data:/var/lib/postgresql/data
+    networks:
+      - opsmind-lab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labuser -d cooplogistics_lab"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis-lab:
+    image: redis:7-alpine
+    profiles: ["simulation"]
+    networks:
+      - opsmind-lab
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chauffeur-service:
+    build:
+      context: ./simulation-lab/services/chauffeur-service
+      dockerfile: Dockerfile
+    profiles: ["simulation"]
+    environment:
+      SERVICE_NAME: chauffeur-service
+      PORT: "8082"
+      LAB_DB_HOST: postgres-lab
+      LAB_DB_PORT: "5432"
+    depends_on:
+      postgres-lab:
+        condition: service_healthy
+    networks:
+      - opsmind-lab
+      - opsmind-observability
+    ports:
+      - "8082:8082"
+
+  delivery-service:
+    build:
+      context: ./simulation-lab/services/delivery-service
+      dockerfile: Dockerfile
+    profiles: ["simulation"]
+    environment:
+      SERVICE_NAME: delivery-service
+      PORT: "8081"
+      CHAUFFEUR_SERVICE_URL: http://chauffeur-service:8082
+      LAB_REDIS_HOST: redis-lab
+      LAB_REDIS_PORT: "6379"
+    depends_on:
+      - chauffeur-service
+      - redis-lab
+    networks:
+      - opsmind-lab
+      - opsmind-observability
+    ports:
+      - "8081:8081"
+
+  api-gateway:
+    build:
+      context: ./simulation-lab/services/api-gateway
+      dockerfile: Dockerfile
+    profiles: ["simulation"]
+    environment:
+      SERVICE_NAME: api-gateway
+      PORT: "8080"
+      DELIVERY_SERVICE_URL: http://delivery-service:8081
+    depends_on:
+      - delivery-service
+    networks:
+      - opsmind-lab
+      - opsmind-observability
+    ports:
+      - "8080:8080"
